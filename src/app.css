@@ -1,0 +1,345 @@
+/*
+  The page's look: conversationjs.dev's (its examples/react-demo/src/app.css), the rules this page uses, dark by
+  default and light when the reader's system is.
+*/
+:root {
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+}
+
+.app {
+    --bg: #111114;
+    --surface: #1a1a1f;
+    --text: #ececea;
+    --muted: #9a978f;
+    --line: #2e2e35;
+    --accent: #d77757;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    padding: 28px clamp(16px, 4vw, 48px) 64px;
+}
+@media (prefers-color-scheme: light) {
+    .app {
+        --bg: #f5f3ef;
+        --surface: #ffffff;
+        --text: #1f1e1c;
+        --muted: #6f6c67;
+        --line: #e2e0dc;
+        --accent: #c15f3c;
+    }
+}
+.app a {
+    color: var(--accent);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+.app-header h1 span {
+    color: var(--accent);
+}
+.app-header p {
+    margin: 6px 0 24px;
+    color: var(--muted);
+}
+
+.app-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+@media (max-width: 1000px) {
+    .app-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+button,
+select,
+input,
+.file-button,
+a.button {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+button,
+.file-button,
+a.button {
+    cursor: pointer;
+}
+button:hover:not(:disabled),
+.file-button:hover {
+    border-color: var(--accent);
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+button.primary,
+a.button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    min-width: 70px;
+}
+button.active {
+    border-color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+button.link {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    padding: 0;
+    font-size: 12px;
+}
+
+.time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.panel h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 22px 0 10px;
+}
+.panel h2:first-child {
+    margin-top: 0;
+}
+.sources {
+    display: grid;
+    gap: 8px;
+}
+.file-button {
+    position: relative;
+    text-align: center;
+}
+.file-button input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.settings {
+    display: grid;
+    /* minmax(0, …): a long option doesn't push its column past the panel. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+.settings label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.settings label {
+    min-width: 0;
+}
+.settings select,
+.settings input:not([type='checkbox']) {
+    width: 100%;
+    min-width: 0;
+}
+.settings label.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+}
+
+.code-stage {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+.code-stage.is-dragging {
+    outline: 2px dashed var(--accent);
+    outline-offset: 6px;
+}
+.code-preview {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+.code-preview > button {
+    justify-self: start;
+}
+.code-error,
+.code-note {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.code-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.code-file {
+    font:
+        12.5px ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    color: var(--muted);
+}
+.code-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+.code-editor {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13px;
+}
+.code-editor .cm-editor {
+    max-height: 520px;
+}
+.code-editor .cm-scroller {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.code-steps {
+    display: grid;
+    gap: 6px;
+}
+.code-steps > code {
+    justify-self: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+}
+.settings input[aria-invalid='true'] {
+    border-color: #d9534f;
+}
+.preview-transport {
+    display: grid;
+    gap: 8px;
+}
+.preview-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.preview-buttons button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 30px;
+    padding: 0;
+}
+.preview-buttons .time {
+    margin-left: auto;
+}
+.preview-transport input[type='range'] {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: var(--accent);
+}
+.preview-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.code-frameworks {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+.code-frameworks button.active {
+    border-color: var(--accent);
+    color: var(--text);
+}
+.code-setup pre {
+    margin: 4px 0 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    overflow-x: auto;
+}
+.html-preview conversation-player {
+    display: block;
+}
+/* The React tab: which React each way in supports, the one picked marked. */
+.react-versions th[scope='row'] {
+    color: var(--muted);
+}
+.react-versions tr.is-picked th[scope='row'],
+.react-versions tr.is-picked td {
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.findings {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.findings th,
+.findings td {
+    text-align: start;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+.findings th {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.app-footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--muted);
+}

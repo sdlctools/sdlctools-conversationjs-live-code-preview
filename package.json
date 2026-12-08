@@ -1,0 +1,51 @@
+{
+    "name": "conversationjs-live-code-preview",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Get the code for conversationjs, with a live preview that runs it: play.conversationjs.dev",
+    "type": "module",
+    "license": "MIT",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "typecheck": "tsc -p tsconfig.json",
+        "test": "vitest run",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sdlctools/conversationjs-live-code-preview.git"
+    },
+    "dependencies": {
+        "@codemirror/lang-html": "^6.4.12",
+        "@codemirror/lang-javascript": "^6.2.5",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/theme-one-dark": "^6.1.3",
+        "@codemirror/view": "^6.44.2",
+        "@conversationjs/element": "^0.1.5",
+        "@conversationjs/react": "^0.1.5",
+        "codemirror": "^6.0.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "sucrase": "^3.35.1"
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.3",
+        "@types/node": "^24.19.4",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "axe-core": "^4.14.1",
+        "jsdom": "^31.0.1",
+        "prettier": "^3.10.2",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.2",
+        "vitest": "^5.1.2"
+    }
+}
