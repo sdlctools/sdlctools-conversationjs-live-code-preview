@@ -1,5 +1,5 @@
 {
-    "name": "conversationjs-live-code-preview",
+    "name": "sdlctools-conversationjs-live-code-preview",
     "private": true,
     "version": "0.1.0",
     "description": "Get the code for conversationjs, with a live preview that runs it: play.conversationjs.dev",
@@ -19,7 +19,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/sdlctools/conversationjs-live-code-preview.git"
+        "url": "git+https://github.com/sdlctools/sdlctools-conversationjs-live-code-preview.git"
     },
     "dependencies": {
         "@codemirror/lang-html": "^6.4.12",

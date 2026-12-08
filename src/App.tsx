@@ -38,7 +38,7 @@ import {
 */
 
 const SITE = 'https://conversationjs.dev';
-const REPOSITORY = 'https://github.com/sdlctools/conversationjs-live-code-preview';
+const REPOSITORY = 'https://github.com/sdlctools/sdlctools-conversationjs-live-code-preview';
 
 const REACT_WITH: { id: ReactWith; label: string }[] = [
     { id: 'element', label: 'Web Component · React 19+' },
